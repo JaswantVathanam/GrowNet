@@ -1,0 +1,1062 @@
+/* ==================================== */
+/*        Global CSS for GrowNet        */
+/* ==================================== */
+
+/* Define CSS Variables for a minimalistic palette */
+:root {
+    --primary-color: #333;
+    --accent-color: #0078d4;
+    --background-color: #ffffff;
+    --light-background: #f9f9f9;
+    --text-color: #333;
+    --subtext-color: #555;
+    --font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* Global resets and smooth scrolling */
+html {
+    scroll-behavior: smooth;
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+}
+
+/* ==================================== */
+/*           Navbar Styling             */
+/* ==================================== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    padding: 0 2rem;
+    background: var(--background-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eaeaea;
+    z-index: 10;
+}
+
+    .navbar a {
+        text-decoration: none;
+        color: var(--primary-color);
+        font-weight: 500;
+        margin: 0 1rem;
+        transition: color 0.3s ease;
+    }
+
+        .navbar a:hover {
+            color: var(--accent-color);
+        }
+
+/* ==================================== */
+/*         Layout Container             */
+/* ==================================== */
+
+.layout-container {
+    margin-top: 70px; /* Offset for the fixed navbar */
+}
+
+/* ==================================== */
+/*         Hero Section (Homepage)      */
+/* ==================================== */
+
+.hero {
+    position: relative;
+    background: url('images/hero.jpg') no-repeat center center;
+    background-size: cover;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+    padding: 0 20px;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    animation: fadeScale 1.5s ease-in-out;
+}
+
+.description {
+    font-size: 1.25rem;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+    animation: fadeScale 1.5s ease-in-out;
+}
+/* ------------------------------ */
+/*   Features Page Styling        */
+/* ------------------------------ */
+.features-background {
+    position: relative;
+    background: url('images/features-bg.jpeg') no-repeat center center;
+    background-size: cover;
+    padding: 60px 0 100px;
+}
+
+.features-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.features-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    color: #fff;
+}
+
+.features-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    animation: popUp 0.8s ease-out forwards;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Loaded cards (from Features.razor) animate on load */
+.loaded {
+    animation: popUp 0.8s ease-out forwards;
+}
+/* ------------------------------ */
+/* Technology Page Styling        */
+/* ------------------------------ */
+.technology-background {
+    position: relative;
+    background: url('images/tech-stack-bg.jpeg') no-repeat center center;
+    background-size: cover;
+    padding: 60px 0 100px;
+}
+
+.technology-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent overlay */
+    z-index: 1;
+}
+
+.technology-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    color: #fff;
+}
+
+.technology-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    animation: popUp 0.8s ease-out forwards;
+}
+
+.technology-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.tech-card {
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* ------------------------------ */
+/* Animation Keyframes            */
+/* ------------------------------ */
+@keyframes popUp {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* .loaded class triggers the popUp animation on page load */
+.loaded {
+    animation: popUp 0.8s ease-out forwards;
+}
+
+/* ==================================== */
+/*         About Us Page Styling        */
+/* ==================================== */
+
+.about-container {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.mission-section {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.mission-title {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    animation: fadeScale 1.5s ease-in-out;
+}
+
+.mission-text {
+    font-size: 1.2rem;
+    color: var(--subtext-color);
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto;
+    animation: fadeScale 1.5s ease-in-out;
+}
+
+.team-section {
+    text-align: center;
+}
+
+.team-title {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    animation: fadeScale 1.5s ease-in-out;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.team-card {
+    background: var(--light-background);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    opacity: 0; /* Start hidden */
+    animation: fadeScale 1.5s ease-in-out forwards;
+}
+
+.team-photo {
+    width: 100%;
+    height: 200px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.team-name {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.team-role {
+    font-size: 1rem;
+    color: var(--subtext-color);
+}
+
+/* ==================================== */
+/*           Animations                 */
+/* ==================================== */
+
+@keyframes fadeScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+/* ==================================== */
+/*         Contact Page Styling         */
+/* ==================================== */
+
+.contact-background {
+    position: relative;
+    background: url('images/contact-bg.jpeg') no-repeat center center;
+    background-size: cover;
+    padding: 60px 0 80px; /* Top and bottom padding for extra vertical space */
+}
+
+.contact-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* A slightly darker overlay for extra contrast */
+    z-index: 1;
+}
+
+.contact-container {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+    color: #fff;
+}
+
+.contact-title {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    animation: fadeScale 1.5s ease-in-out;
+}
+
+.contact-card {
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    animation: swiftFade 0.8s ease-out forwards;
+}
+
+.contact-info-title {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    color: var(--primary-color);
+}
+
+.contact-info {
+    margin-bottom: 20px;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.contact-action-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--accent-color);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+    .contact-action-btn:hover {
+        background-color: #005ea2;
+    }
+
+/* ==================================== */
+/*            Animations              */
+/* ==================================== */
+
+@keyframes swiftFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* (Reusing fadeScale from our project for headings; if not defined globally, include below) */
+@keyframes fadeScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+/* ==================================== */
+/*             Footer Styling           */
+/* ==================================== */
+.footer {
+    background-color: var(--light-background);
+    padding: 20px 0;
+    text-align: center;
+    border-top: 1px solid #eaeaea;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-text {
+    margin: 0;
+    color: var(--subtext-color);
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    margin-top: 10px;
+}
+
+    .footer-links a {
+        color: var(--primary-color);
+        text-decoration: none;
+        margin: 0 10px;
+        font-size: 0.9rem;
+        transition: color 0.3s ease;
+    }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+/* ==================================== */
+/*   Privacy Policy & Terms Styling     */
+/* ==================================== */
+
+.policy-container,
+.terms-container {
+    padding: 40px 20px;
+    max-width: 800px;
+    margin: 40px auto;
+    font-family: var(--font-family); /* Ensure you've defined this in your global variables */
+    color: var(--text-color); /* Likewise, ensure --text-color is defined */
+    line-height: 1.6;
+    background-color: var(--background-color);
+    border: 1px solid #eaeaea;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+    .policy-container h1,
+    .terms-container h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        animation: fadeScale 1.5s ease-in-out;
+    }
+
+    .policy-container h2,
+    .terms-container h2 {
+        margin-top: 1.5rem;
+        font-size: 1.5rem;
+        color: var(--primary-color);
+        animation: fadeScale 1.5s ease-in-out;
+    }
+
+    .policy-container p,
+    .terms-container p {
+        margin-bottom: 1rem;
+        animation: fadeScale 1.5s ease-in-out;
+    }
+
+    .policy-container ul,
+    .terms-container ul {
+        margin-left: 20px;
+        animation: fadeScale 1.5s ease-in-out;
+    }
+
+/* ==================================== */
+/*           FadeScale Animation        */
+/* ==================================== */
+
+@keyframes fadeScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+/* ==================================== */
+/*             Dark Mode              */
+/* ==================================== */
+
+.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+    .dark-mode .navbar {
+        background-color: #1f1f1f;
+        border-bottom: 1px solid #333;
+    }
+
+    .dark-mode .content-container,
+    .dark-mode .layout-container {
+        background-color: #121212;
+        color: #e0e0e0;
+    }
+
+/* ==================================== */
+/*   Settings Panel & Slider Switch   */
+/* ==================================== */
+
+.settings-panel {
+    position: absolute;
+    top: 30px;
+    right: 0;
+    background-color: #fff;
+    padding: 10px;
+    border: 1px solid #eaeaea;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: none;
+    z-index: 100;
+}
+
+    .settings-panel.show {
+        display: block;
+    }
+
+    .settings-panel .settings-text {
+        margin-left: 10px;
+        font-size: 0.9rem;
+        color: var(--primary-color);
+    }
+
+/* Slider Switch Styles */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+}
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+    }
+
+input:checked + .slider {
+    background-color: var(--accent-color);
+}
+
+    input:checked + .slider:before {
+        transform: translateX(26px);
+    }
+/* ==================================== */
+/*     Technology Stack Page Styling    */
+/* ==================================== */
+
+.tech-stack-background {
+    position: relative;
+    background: url('images/tech-stack-bg.jpeg') no-repeat center center;
+    background-size: cover;
+    padding: 60px 0 100px; /* Extra vertical padding for breathing space */
+}
+
+.tech-stack-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent overlay for improved text contrast */
+    z-index: 1;
+}
+
+.tech-stack-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    color: #fff;
+}
+
+.tech-stack-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    animation: fadeScale 1.5s ease-in-out;
+}
+
+.tech-stack-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+    .tech-stack-list li {
+        margin-bottom: 20px;
+        animation: fadeScale 1.5s ease-in-out;
+    }
+
+/* ==================================== */
+/*           FadeScale Animation        */
+/* ==================================== */
+
+@keyframes fadeScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+/* FAQ Page Background & Overlay */
+.faq-background {
+    position: relative;
+    background: url('images/faq.jpeg') no-repeat center center;
+    background-size: cover;
+    padding: 60px 0 100px;
+}
+
+.faq-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent overlay for readability */
+    z-index: 1;
+}
+
+/* FAQ Content Container */
+.faq-container {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    color: #fff;
+}
+
+/* FAQ Title */
+.faq-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    animation: popUp 0.8s ease-out forwards;
+}
+
+/* FAQ Items */
+.faq-item {
+    margin-bottom: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /* Simple fade/pop effect on load */
+    animation: popUp 0.8s ease-out forwards;
+}
+
+    .faq-item h3 {
+        margin-top: 0;
+        font-size: 1.5rem;
+    }
+
+    .faq-item p {
+        margin: 0.5em 0 0;
+    }
+
+/* Pop-up Animation Keyframes */
+@keyframes popUp {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+/* Overall Blog Page Styles */
+.blog-page {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+    color: #444;
+}
+
+/* Blog Header Section with Background Image and Fade-In Animation */
+.blog-header {
+    position: relative;
+    background: url('/images/blog-bg.jpeg') no-repeat center center;
+    background-size: cover;
+    height: 300px; /* Adjust the height as needed */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.blog-header-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Dim the background for better text readability */
+}
+
+.blog-header-content {
+    position: relative;
+    text-align: center;
+    color: #fff;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+    .blog-header-content h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    .blog-header-content p {
+        font-size: 1.2rem;
+    }
+
+/* Animation Keyframes for Header Content */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Blog Container for the Posts */
+.blog-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.blog-posts {
+    margin-top: 20px;
+}
+
+/* Blog Post Styles with Animated Effects */
+.blog-post {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+    /* Add Sequential Delay for Each Blog Post */
+    .blog-post:nth-child(1) {
+        animation-delay: 0.2s;
+    }
+
+    .blog-post:nth-child(2) {
+        animation-delay: 0.4s;
+    }
+
+    .blog-post:nth-child(3) {
+        animation-delay: 0.6s;
+    }
+
+/* Animation Keyframes for Blog Posts */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.blog-post h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.post-date {
+    font-size: 0.9rem;
+    color: #777;
+}
+
+.post-summary {
+    margin: 10px 0;
+}
+
+.read-more {
+    color: #0078d7;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+    .read-more:hover {
+        text-decoration: underline;
+    }
+
+/* Keyframe for Fade-In Up Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Blog Detail Page Common Styles with Animation */
+.blog-detail {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #444;
+    /* Add animation effect */
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+    .blog-detail h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    .blog-detail .post-date {
+        color: #777;
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+    }
+
+    .blog-detail article {
+        line-height: 1.6;
+        font-size: 1rem;
+    }
+
+        .blog-detail article h2 {
+            margin-top: 20px;
+            font-size: 1.5rem;
+        }
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #0078d7;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+
+/* --- Timeline Page Overall Styles --- */
+.timeline-page {
+    font-family: Arial, sans-serif;
+    color: #444;
+}
+
+/* Timeline Header with Background Image and Fade-In */
+.timeline-header {
+    position: relative;
+    background: url('/images/timeline-bg.jpeg') no-repeat center center;
+    background-size: cover;
+    height: 300px; /* Adjust the height as needed */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timeline-header-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Dim overlay for readability */
+}
+
+.timeline-header-content {
+    position: relative;
+    text-align: center;
+    color: #fff;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+    .timeline-header-content h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    .timeline-header-content p {
+        font-size: 1.2rem;
+    }
+
+/* --- Timeline Container --- */
+.timeline-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    position: relative;
+}
+
+    /* Vertical timeline line */
+    .timeline-container::before {
+        content: '';
+        position: absolute;
+        left: 30px;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: #0078d7;
+    }
+
+/* --- Timeline Item Styles with Animation --- */
+.timeline-item {
+    position: relative;
+    margin-left: 60px;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+    /* Sequential animation delays for timeline items */
+    .timeline-item:nth-child(1) {
+        animation-delay: 0.2s;
+    }
+
+    .timeline-item:nth-child(2) {
+        animation-delay: 0.4s;
+    }
+
+    .timeline-item:nth-child(3) {
+        animation-delay: 0.6s;
+    }
+
+    .timeline-item:nth-child(4) {
+        animation-delay: 0.8s;
+    }
+
+/* Timeline Date */
+.timeline-date {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    color: #0078d7;
+}
+
+/* Timeline Content */
+.timeline-content {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* --- Animation Keyframes --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

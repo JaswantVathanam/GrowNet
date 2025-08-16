@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35931.197
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GrowNet", "GrowNet\GrowNet\GrowNet.csproj", "{9E1958AA-7D10-49AB-82BE-3D54950E4ACD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GrowNet.Client", "GrowNet\GrowNet.Client\GrowNet.Client.csproj", "{F321AE5D-7CE0-4F9A-B11C-E2AB017E9999}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9E1958AA-7D10-49AB-82BE-3D54950E4ACD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9E1958AA-7D10-49AB-82BE-3D54950E4ACD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9E1958AA-7D10-49AB-82BE-3D54950E4ACD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9E1958AA-7D10-49AB-82BE-3D54950E4ACD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F321AE5D-7CE0-4F9A-B11C-E2AB017E9999}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F321AE5D-7CE0-4F9A-B11C-E2AB017E9999}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F321AE5D-7CE0-4F9A-B11C-E2AB017E9999}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F321AE5D-7CE0-4F9A-B11C-E2AB017E9999}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A7E406D9-727C-4B0C-91DC-87DC3D26C4BD}
+	EndGlobalSection
+EndGlobal
